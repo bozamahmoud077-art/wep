@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INSTAZYA STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--b:#101114;--c:#1a1c21;--g:#C7A56A;--w:#fff;--m:#9a9ca3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--b);color:var(--w);font:15px/1.7 Cairo,Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:#101114ee;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:12px 4%;border-bottom:1px solid #c7a56a33}
+.logo{font-weight:800;letter-spacing:2px;direction:ltr}.logo b,.price,h2 span{color:var(--g)}
+nav{display:flex;gap:16px;overflow-x:auto;max-width:100%;white-space:nowrap}nav a:hover{color:var(--g)}
+button,input,select,textarea{font:inherit;color:var(--w);background:var(--c);border:1px solid #ffffff22;border-radius:8px;padding:8px 12px}
+button{cursor:pointer;transition:.3s}button:hover{border-color:var(--g);transform:translateY(-2px)}
+.gold{background:var(--g);color:var(--b);border:0;font-weight:800}
+main{padding:0 4% 40px;min-height:70vh;animation:in .5s}
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;gap:20px;padding:70px 0;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,62px);line-height:1.15;direction:ltr;margin-bottom:18px}
+.hero i{font-size:clamp(100px,18vw,200px);font-style:normal;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 25px 35px #c7a56a66)}
+h2{margin:40px 0 18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr))}
+.card{background:var(--c);border-radius:14px;padding:12px;text-align:center;transition:.35s;position:relative}
+.card:hover{transform:translateY(-7px);box-shadow:0 12px 30px #c7a56a22}
+.pic{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:radial-gradient(circle,#3a3d45,#15161a);font-size:64px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}.pic>*{transition:transform .35s}.card:hover .pic>*,.zoom:hover>*{transform:scale(1.2)}
+.zoom>*{font-size:130px}.zoom:hover>*{transform:scale(1.8)}
+.off{position:absolute;top:18px;inset-inline-start:18px;background:var(--g);color:var(--b);border-radius:20px;padding:0 9px;font-weight:800;font-size:12px;z-index:1}
+s,small{color:var(--m)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.cols{display:flex;flex-wrap:wrap;gap:30px;margin-top:30px}.cols>*{flex:1 1 300px;min-width:0}
+form{display:grid;gap:10px}
+dialog{margin:auto;background:var(--c);color:var(--w);border:1px solid var(--g);border-radius:14px;padding:18px;width:min(92%,340px);animation:in .3s}dialog::backdrop{background:#000b}
+footer{background:#0a0b0d;padding:30px 4%;text-align:center;color:var(--m)}
+#toast{position:fixed;bottom:20px;inset-inline:20px;margin:auto;width:fit-content;background:var(--g);color:var(--b);padding:8px 22px;border-radius:30px;opacity:0;transition:.4s;pointer-events:none;font-weight:800}
+#toast.on{opacity:1;transform:translateY(-10px)}
+.rv{opacity:0;transform:translateY(30px);transition:.7s}.rv.on{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}@keyframes float{50%{transform:translateY(-20px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header></header><main></main><footer></footer><dialog></dialog><div id="toast" role="status"></div>
+<script>
+const WHATSAPP=""; // ضع رقمك هنا بالصيغة الدولية مثل 2010XXXXXXXX
+const CATS=[["📱","جرابات الموبايل","Phone Cases"],["🎧","السماعات","Earbuds & Headphones"],["🔌","الشواحن والكابلات","Chargers & Cables"],["🔋","الباور بانك","Power Banks"],["🛡️","اسكرينات الحماية","Screen Protectors"],["🧲","حوامل الموبايل","Phone Holders"],["⌚","إكسسوارات متنوعة","Mobile Accessories"]];
+// [قسم، عربي، English، سعر، قبل الخصم، ماركة، تقييم، مبيعات، رابط صورة]
+const P=[
+[0,"جراب سيليكون مغناطيسي","Magnetic Silicone Case",250,350,"Instazya",4.8,320,""],
+[1,"سماعة لاسلكية برو","Wireless Earbuds Pro",850,1100,"SoundX",4.7,410,""],
+[1,"سماعة رأس عازلة","Noise Cancelling Headphones",1450,0,"SoundX",4.6,90,""],
+[2,"شاحن سريع 33 وات","33W Fast Charger",390,480,"Volt",4.5,280,""],
+[2,"كابل Type-C مضفر","Braided USB-C Cable",150,0,"Volt",4.3,500,""],
+[3,"باور بانك 20000","20000mAh Power Bank",990,1250,"Volt",4.9,210,""],
+[4,"اسكرينة زجاج 9H","9H Tempered Glass",120,180,"Instazya",4.2,600,""],
+[5,"حامل سيارة مغناطيسي","Magnetic Car Mount",280,0,"Instazya",4.4,150,""],
+[6,"ساعة ذكية","Smart Watch",1300,1700,"SoundX",4.5,130,""]];
+const get=(k,d)=>{try{return JSON.parse(localStorage[k])}catch{return d}},set=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{}};
+let lang="ar",cart=get("cart",{}),orders=get("orders",[]),f={q:"",c:"",b:"",max:"",r:0,s:"new"};
+const $=s=>document.querySelector(s),t=(a,e)=>lang=="ar"?a:e,money=n=>n.toLocaleString(lang=="ar"?"ar-EG":"en-EG")+t(" ج.م"," EGP"),esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const name=p=>t(p[1],p[2]),off=p=>p[4]?Math.round((1-p[3]/p[4])*100):0,pic=p=>p[8]?`<img src="${p[8]}" alt="${name(p)}">`:`<span>${CATS[p[0]][0]}</span>`;
+const price=p=>`<b class="price">${money(p[3])}</b> ${p[4]?`<s>${money(p[4])}</s>`:""}`;
+const card=i=>{const p=P[i];return `<article class="card rv">${p[4]?`<span class="off">-${off(p)}%</span>`:""}<a href="#p-${i}"><div class="pic">${pic(p)}</div><h4>${name(p)}</h4></a><small>★ ${p[6]} · ${p[5]}</small><div>${price(p)}</div><div class="row"><button class="gold" onclick="add(${i})">${t("أضف للسلة","Add to Cart")}</button><button onclick="quick(${i})">${t("نظرة سريعة","Quick View")}</button></div></article>`};
+const grid=a=>`<div class="grid">${a.map(card).join("")||t("لا توجد منتجات","No products")}</div>`,ids=()=>P.map((_,i)=>i);
+const sec=(a,e,l)=>`<h2>${t(a,e)} <span>— ${e}</span></h2>${grid(l)}`;
+function add(i,n=1){cart[i]=(cart[i]||0)+n;if(cart[i]<1)delete cart[i];set("cart",cart);chrome();if(location.hash=="#cart")route();else toast(t("تم تحديث السلة ✓","Cart updated ✓"))}
+function toast(m){const e=$("#toast");e.textContent=m;e.className="on";setTimeout(()=>e.className="",1800)}
+function quick(i){const d=$("dialog"),p=P[i];d.innerHTML=`<div class="pic">${pic(p)}</div><h3>${name(p)}</h3>${price(p)}<div class="row"><button class="gold" onclick="add(${i});this.closest('dialog').close()">${t("أضف للسلة","Add to Cart")}</button><a href="#p-${i}">${t("التفاصيل","Details")}</a><button onclick="this.closest('dialog').close()">✕</button></div>`;d.showModal()}
+function swap(){lang=t('en','ar');document.documentElement.lang=lang;document.documentElement.dir=t('rtl','ltr');chrome();route()}
+function chrome(){const n=Object.values(cart).reduce((a,b)=>a+b,0);
+$("header").innerHTML=`<a class="logo" href="#home">INSTAZYA <b>STORE</b></a><nav>${[["home","الرئيسية","Home"],["products","المنتجات","Products"],["cats","الأقسام","Categories"],["offers","العروض","Offers"],["about","من نحن","About"],["contact","تواصل معنا","Contact"]].map(x=>`<a href="#${x[0]}">${t(x[1],x[2])}</a>`).join("")}</nav><div class="row"><button aria-label="Search" onclick="location.hash='products';setTimeout(()=>$('#q').focus(),50)">🔍</button><button aria-label="Account" onclick="location.hash='orders'">👤</button><button aria-label="Cart" onclick="location.hash='cart'">🛒 ${n}</button><button onclick="swap()">${t("EN","ع")}</button></div>`;
+$("footer").innerHTML=`<div id="about"><b class="logo">INSTAZYA STORE</b><p>${t("إكسسوارات موبايل وتكنولوجيا تناسب أسلوبك.","Mobile and tech accessories for your style.")}</p></div><div id="contact"><p>${t("تواصل معنا","Contact")}: info@example.com · Facebook · Instagram · TikTok</p><p>${t("الاستبدال خلال 14 يوماً · الدفع عند الاستلام · نستخدم بياناتك لتنفيذ طلبك فقط","14-day exchange · Cash on delivery · Your data is used only for your order")}</p></div>`}
+function list(){let l=ids().filter(i=>{const p=P[i];return (p[1]+p[2]).toLowerCase().includes(f.q.toLowerCase())&&(f.c===""||p[0]==f.c)&&(!f.b||p[5]==f.b)&&(!f.max||p[3]<=f.max)&&p[6]>=f.r});
+const s={low:(a,b)=>P[a][3]-P[b][3],high:(a,b)=>P[b][3]-P[a][3],best:(a,b)=>P[b][7]-P[a][7],new:(a,b)=>b-a};$("#list").innerHTML=grid(l.sort(s[f.s]));reveal()}
+const opt=(k,o)=>`<select aria-label="${k}" onchange="f.${k}=this.value;list()">${o.map(x=>`<option value="${x[0]}" ${String(f[k])===String(x[0])?"selected":""}>${x[1]}</option>`).join("")}</select>`;
+function route(){const h=location.hash.slice(1)||"home",m=$("main");if($("dialog").open)$("dialog").close();
+if(h=="about"||h=="contact"){if(!m.innerHTML)home(m);$("#"+h).scrollIntoView({behavior:"smooth"});return reveal()}
+m.style.animation="none";m.offsetWidth;m.style.animation="";
+if(h=="products"){m.innerHTML=`<h2>${t("المنتجات","Products")}</h2><div class="row"><input id="q" placeholder="${t("ابحث...","Search...")}" value="${esc(f.q)}" oninput="f.q=this.value;list()">${opt("c",[["",t("كل الأقسام","All categories")],...CATS.map((c,i)=>[i,t(c[1],c[2])])])}${opt("b",[["",t("كل الماركات","All brands")],...[...new Set(P.map(p=>p[5]))].map(b=>[b,b])])}<input type="number" min="0" placeholder="${t("أقصى سعر","Max price")}" value="${f.max}" oninput="f.max=this.value;list()">${opt("r",[[0,t("كل التقييمات","Any rating")],[4.5,"★ 4.5+"],[4.7,"★ 4.7+"]])}${opt("s",[["new",t("الأحدث","Newest")],["best",t("الأكثر مبيعاً","Best selling")],["low",t("السعر: الأقل","Price: low")],["high",t("السعر: الأعلى","Price: high")]])}</div><br><div id="list"></div>`;list()}
+else if(h=="offers")m.innerHTML=sec("العروض الخاصة","Special Offers",ids().filter(i=>P[i][4]));
+else if(h.startsWith("p-")&&P[h.slice(2)]){const i=+h.slice(2),p=P[i];m.innerHTML=`<div class="cols"><div><div class="pic zoom" id="big">${pic(p)}</div><div class="row">${[0,90,200].map(d=>`<button aria-label="view" style="filter:hue-rotate(${d}deg)" onclick="$('#big').style.filter=this.style.filter">${CATS[p[0]][0]}</button>`).join("")}</div></div><div><h1>${name(p)}</h1><p>★ ${p[6]} · ${p[5]}</p><h2>${price(p)}</h2><p>${t("خامات عالية الجودة وتصميم عملي للاستخدام اليومي.","Quality materials and a practical everyday design.")}</p><br><div class="row"><input id="n" type="number" min="1" value="1" style="width:80px"><button class="gold" onclick="add(${i},Math.max(1,parseInt($('#n').value)||1))">${t("أضف للسلة","Add to Cart")}</button><button onclick="add(${i});location.hash='cart'">${t("اشترِ الآن","Buy Now")}</button></div></div></div>${sec("منتجات مشابهة","Related",ids().filter(x=>x!=i).slice(0,4))}`}
+else if(h=="cart"){const k=Object.keys(cart).filter(i=>P[i]),sum=k.reduce((s,i)=>s+P[i][3]*cart[i],0);
+m.innerHTML=`<h2>${t("سلة المشتريات","Your Cart")}</h2>`+(k.length?`<div class="cols"><div>${k.map(i=>`<p class="card">${name(P[i])} — ${money(P[i][3]*cart[i])}<br><span class="row"><button onclick="add(${i},-1)">−</button>${cart[i]}<button onclick="add(${i},1)">+</button></span></p><br>`).join("")}<h3>${t("الإجمالي (بدون الشحن)","Total (before shipping)")}: <span class="price">${money(sum)}</span></h3></div><form onsubmit="order(event,${sum})"><input name="n" required placeholder="${t("الاسم","Name")}"><input name="p" required pattern="01[0125][0-9]{8}" inputmode="tel" placeholder="${t("رقم الموبايل","Mobile number")}"><input name="g" required placeholder="${t("المحافظة","Governorate")}"><textarea name="a" required placeholder="${t("العنوان بالتفصيل","Full address")}"></textarea><button class="gold">${t("تأكيد الطلب — الدفع عند الاستلام","Place order — Cash on delivery")}</button></form></div>`:t("السلة فارغة","Your cart is empty"))}
+else if(h=="orders"){const S=[t("جديد","New"),t("تم التأكيد","Confirmed"),t("تم الشحن","Shipped"),t("تم التسليم","Delivered"),t("ملغي","Cancelled")];m.innerHTML=`<h2>${t("إدارة الطلبات","Orders")}</h2>`+(orders.map((o,j)=>`<div class="card"><b>#${o.id}</b> — ${esc(o.n)} — ${esc(o.p)}<br>${esc(o.g)}، ${esc(o.a)}<br>${esc(o.items)}<br><b class="price">${money(o.sum)}</b><br><select onchange="orders[${j}].s=+this.value;set('orders',orders)">${S.map((s,x)=>`<option value="${x}" ${o.s==x?"selected":""}>${s}</option>`).join("")}</select></div><br>`).join("")||t("لا توجد طلبات بعد","No orders yet"))}
+else home(m);
+scrollTo(0,0);if(h=="cats")$("#cats").scrollIntoView();reveal()}
+function home(m){const by=k=>ids().sort((a,b)=>P[b][k]-P[a][k]).slice(0,4);
+m.innerHTML=`<section class="hero"><div><h1>UPGRADE YOUR<br><span class="price">TECH STYLE</span></h1><a href="#products"><button class="gold">SHOP NOW</button></a></div><i>🎧</i></section><h2 id="cats">${t("الأقسام","Categories")}</h2><div class="grid">${CATS.map((c,i)=>`<a class="card rv" href="#products" onclick="f.c=${i}"><div style="font-size:40px">${c[0]}</div>${t(c[1],c[2])}</a>`).join("")}</div>${sec("الأكثر مبيعاً","Best Sellers",by(7))}${sec("وصل حديثاً","New Arrivals",ids().reverse().slice(0,4))}${sec("العروض","Special Offers",ids().filter(i=>P[i][4]).slice(0,4))}${sec("منتجات مميزة","Featured",by(6))}<h2>${t("آراء العملاء (أمثلة توضيحية)","Reviews (sample text)")}</h2><div class="grid">${[["الخامة ممتازة","Great quality"],["التوصيل سريع","Fast delivery"],["الاستبدال كان سهلاً","Easy exchange"]].map(r=>`<div class="card rv"><span class="price">★★★★★</span><p>${t(...r)}</p></div>`).join("")}</div><h2>${t("لماذا نحن؟","Why us?")}</h2><div class="grid">${[["💎","جودة المنتجات","Quality products"],["🚚","شحن سريع","Fast shipping"],["🔄","استبدال سهل","Easy exchange"]].map(x=>`<div class="card rv">${x[0]} ${t(x[1],x[2])}</div>`).join("")}</div>`}
+function order(e,sum){e.preventDefault();const o=Object.fromEntries(new FormData(e.target));Object.assign(o,{id:Date.now().toString().slice(-6),s:0,sum,items:Object.keys(cart).filter(i=>P[i]).map(i=>name(P[i])+" × "+cart[i]).join(" | ")});orders.unshift(o);set("orders",orders);cart={};set("cart",cart);chrome();
+if(WHATSAPP)open(`https://wa.me/${WHATSAPP}?text=`+encodeURIComponent(`طلب #${o.id}\n${o.n} - ${o.p}\n${o.g} - ${o.a}\n${o.items}\n${sum} ج.م`));location.hash="orders";toast(t("تم تسجيل طلبك ✓","Order saved ✓"))}
+function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}));document.querySelectorAll(".rv:not(.on)").forEach(e=>io.observe(e))}
+onhashchange=route;chrome();route();
+</script>
+</body>
+</html>
